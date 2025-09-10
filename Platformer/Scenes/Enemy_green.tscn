@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3 uid="uid://cngmnfqi3h4pw"]
+
+[ext_resource type="Texture2D" uid="uid://gjdg04wibbxj" path="res://assets/sprites/slime_green.png" id="1_3tpdl"]
+[ext_resource type="PackedScene" uid="uid://d31gfuyknwkmm" path="res://Scenes/killzone.tscn" id="2_3tpdl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7sly6"]
+atlas = ExtResource("1_3tpdl")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rerjd"]
+atlas = ExtResource("1_3tpdl")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ro08m"]
+atlas = ExtResource("1_3tpdl")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hbf4"]
+atlas = ExtResource("1_3tpdl")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1cdgq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7sly6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rerjd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ro08m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7hbf4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qub03"]
+size = Vector2(10, 12)
+
+[node name="SlimeGreen" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -12)
+sprite_frames = SubResource("SpriteFrames_1cdgq")
+autoplay = "default"
+frame_progress = 0.449637
+
+[node name="Killzone" parent="AnimatedSprite2D" instance=ExtResource("2_3tpdl")]
+position = Vector2(0, 12)
+collision_layer = 1
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/Killzone"]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_qub03")
