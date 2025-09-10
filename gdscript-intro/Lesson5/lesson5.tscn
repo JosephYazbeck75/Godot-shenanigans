@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://hbgp48odwtdy"]
+
+[ext_resource type="Script" uid="uid://ds1xhp0q8gl3l" path="res://Lesson5/census.gd" id="1_y4gyg"]
+
+[node name="Lesson5" type="Node"]
+script = ExtResource("1_y4gyg")

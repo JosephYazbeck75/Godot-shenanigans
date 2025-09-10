@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://dl41yfp003lf7"]
+
+[ext_resource type="Script" uid="uid://cxx8qgg2h8u3s" path="res://Scripts/enemy.gd" id="1_xeo28"]
+[ext_resource type="Texture2D" uid="uid://ke15xcp4jykq" path="res://assets/assets/PNG/Sprites/Ships/spaceShips_003.png" id="2_kpr8r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wovta"]
+radius = 27.0185
+
+[node name="Enemy" type="Area2D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_xeo28")
+speed = -200
+
+[node name="SpaceShips003" type="Sprite2D" parent="."]
+position = Vector2(2.84217e-14, -33)
+scale = Vector2(0.52, 0.446809)
+texture = ExtResource("2_kpr8r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -37)
+shape = SubResource("CircleShape2D_wovta")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(0, -79)
+scale = Vector2(3.35, 1)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

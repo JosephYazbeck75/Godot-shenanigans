@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://d06mu75gt75ip"]
+
+[ext_resource type="Script" uid="uid://bdv1xxlngd0f3" path="res://Lesson6/old_maid.gd" id="1_4u36r"]
+
+[node name="Lesosn6" type="Node"]
+script = ExtResource("1_4u36r")

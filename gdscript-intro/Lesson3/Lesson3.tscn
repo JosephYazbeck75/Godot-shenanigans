@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ylgaxa8bhcux"]
+
+[ext_resource type="Script" uid="uid://5ab2v5lutv54" path="res://Lesson3/vision.gd" id="1_jj2m4"]
+
+[node name="Lesson3" type="Node"]
+script = ExtResource("1_jj2m4")

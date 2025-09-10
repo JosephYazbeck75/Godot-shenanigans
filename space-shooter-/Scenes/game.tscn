@@ -1,0 +1,92 @@
+[gd_scene load_steps=15 format=3 uid="uid://cjjg0eno8oa27"]
+
+[ext_resource type="Script" uid="uid://dnwa0nf85krwj" path="res://Scripts/game.gd" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://c7i1hx7ruge8q" path="res://Scenes/player.tscn" id="2_qxrlw"]
+[ext_resource type="Texture2D" uid="uid://bicc07edk75d3" path="res://Backgrounds/purple.png" id="4_1l0tm"]
+[ext_resource type="PackedScene" uid="uid://dl41yfp003lf7" path="res://Scenes/Enemy.tscn" id="4_3dryh"]
+[ext_resource type="PackedScene" uid="uid://xv32hef77muv" path="res://Scenes/hud.tscn" id="4_i6g32"]
+[ext_resource type="AudioStream" uid="uid://bdk63xek6vey3" path="res://Bonus/sfx_laser1.ogg" id="4_o5yvi"]
+[ext_resource type="PackedScene" uid="uid://do3s28kx8wcj0" path="res://Scenes/enemy_shooter.tscn" id="4_rfjv2"]
+[ext_resource type="PackedScene" uid="uid://cpcl5gmlqcc4x" path="res://Scenes/meteor.tscn" id="4_rku1e"]
+[ext_resource type="PackedScene" uid="uid://bwjb568a4dk27" path="res://Scenes/Enemy_Fast.tscn" id="4_wowpa"]
+[ext_resource type="PackedScene" uid="uid://c62i4rmqa2r0n" path="res://Scenes/game_over_screen.tscn" id="5_i6g32"]
+[ext_resource type="AudioStream" uid="uid://dtgj45sfsvu1t" path="res://Bonus/sfx_lose.ogg" id="5_rku1e"]
+[ext_resource type="AudioStream" uid="uid://c1sg2gr7305yd" path="res://Bonus/sfx_shieldDown.ogg" id="6_rfjv2"]
+[ext_resource type="Texture2D" uid="uid://pw5lsn025b5d" path="res://PNG/Effects/speed.png" id="8_v158k"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1l0tm"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(270, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = -1000.0
+initial_velocity_max = -1000.0
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_ebmjs")
+enemy_scenes = Array[PackedScene]([ExtResource("4_3dryh"), ExtResource("4_wowpa"), ExtResource("4_rfjv2")])
+obstacles_scenes = Array[PackedScene]([ExtResource("4_rku1e")])
+
+[node name="SFX" type="Node" parent="."]
+
+[node name="PlayerLaser" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("4_o5yvi")
+
+[node name="Lose" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("5_rku1e")
+
+[node name="EnemyDown" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("6_rfjv2")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(0, 960)
+
+[node name="PurpleStars" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+texture_repeat = 2
+position = Vector2(271, 476)
+texture = ExtResource("4_1l0tm")
+region_enabled = true
+region_rect = Rect2(0, 0, 540, 960)
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="Hud" parent="UILayer" instance=ExtResource("4_i6g32")]
+offset_left = 3.0
+offset_top = 6.0
+offset_right = 3.0
+offset_bottom = 6.0
+
+[node name="GameOverScreen" parent="UILayer" instance=ExtResource("5_i6g32")]
+visible = false
+
+[node name="Obstacletimer" type="Timer" parent="."]
+wait_time = 4.0
+autostart = true
+
+[node name="EnemySpawnTimer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="Player" parent="." instance=ExtResource("2_qxrlw")]
+position = Vector2(1.19209e-07, -2.84217e-14)
+
+[node name="PlayerSpawnPos" type="Marker2D" parent="."]
+position = Vector2(262, 875)
+
+[node name="LaserContainer" type="Node2D" parent="."]
+
+[node name="EnemyContainer" type="Node2D" parent="."]
+
+[node name="Stars" type="GPUParticles2D" parent="."]
+position = Vector2(270, -50)
+amount = 20
+texture = ExtResource("8_v158k")
+lifetime = 1.25
+preprocess = 5.0
+process_material = SubResource("ParticleProcessMaterial_1l0tm")
+
+[connection signal="timeout" from="Obstacletimer" to="." method="_on_obstacletimer_timeout"]
+[connection signal="timeout" from="EnemySpawnTimer" to="." method="_on_enemy_spawn_timer_timeout"]

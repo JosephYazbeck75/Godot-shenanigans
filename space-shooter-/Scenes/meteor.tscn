@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://cpcl5gmlqcc4x"]
+
+[ext_resource type="Script" uid="uid://cjvxhmf57kmu" path="res://Scripts/meteor.gd" id="1_wm1ig"]
+[ext_resource type="Texture2D" uid="uid://de4i2ivg46srx" path="res://assets/assets/PNG/Sprites X2/Station/spaceStation_018.png" id="2_wm1ig"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wm1ig"]
+size = Vector2(90, 62)
+
+[node name="Meteor" type="Area2D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_wm1ig")
+speed = -100
+health = 99999
+points = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.267442, 0.596154)
+texture = ExtResource("2_wm1ig")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(1, -57)
+scale = Vector2(3.9, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_wm1ig")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

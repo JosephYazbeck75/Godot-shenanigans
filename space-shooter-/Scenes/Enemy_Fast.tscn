@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://bwjb568a4dk27"]
+
+[ext_resource type="PackedScene" uid="uid://dl41yfp003lf7" path="res://Scenes/Enemy.tscn" id="1_r0ih5"]
+[ext_resource type="Texture2D" uid="uid://ctikfbn33memu" path="res://assets/assets/PNG/Sprites/Ships/spaceShips_002.png" id="2_yxt3j"]
+
+[node name="Enemy" instance=ExtResource("1_r0ih5")]
+speed = -400
+health = 1
+points = 200
+
+[node name="SpaceShips003" parent="." index="0"]
+position = Vector2(0.0617193, -35.5878)
+scale = Vector2(0.493827, 0.556426)
+texture = ExtResource("2_yxt3j")
+
+[node name="VisibleOnScreenNotifier2D" parent="." index="2"]
+position = Vector2(1, -73)

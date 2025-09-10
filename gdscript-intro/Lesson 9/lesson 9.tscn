@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://cjcvry27gsyhc"]
+
+[ext_resource type="Script" uid="uid://dr1em4i8p8353" path="res://Lesson 9/driver.gd" id="1_fisk5"]
+[ext_resource type="Script" uid="uid://bibyh5kpocf6j" path="res://Lesson 9/car.gd" id="2_nyb4o"]
+
+[node name="Lesson9" type="Node"]
+
+[node name="Driver" type="Node" parent="."]
+script = ExtResource("1_fisk5")
+
+[node name="Car" type="Node" parent="Driver"]
+script = ExtResource("2_nyb4o")

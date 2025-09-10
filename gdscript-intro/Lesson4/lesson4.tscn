@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bnoua3ykwn0rk"]
+
+[ext_resource type="Script" uid="uid://hsxc538e1338" path="res://Lesson4/flower.gd" id="1_mmm2e"]
+
+[node name="Lesson4" type="Node"]
+script = ExtResource("1_mmm2e")
