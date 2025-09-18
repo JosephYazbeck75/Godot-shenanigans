@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://xcwt8t335h8b"]
+
+[ext_resource type="Texture2D" uid="uid://blp5b32xkvv5g" path="res://PNG/Meteors/meteorGrey_big4.png" id="1_0uw8t"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ag8b4"]
+radius = 11.0
+
+[node name="asteroid_grey" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1, -1)
+scale = Vector2(0.229167, 0.229167)
+texture = ExtResource("1_0uw8t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ag8b4")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(0, -17)
+scale = Vector2(1, 0.35)

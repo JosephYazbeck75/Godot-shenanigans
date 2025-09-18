@@ -20,6 +20,8 @@ var scrollspeed = 100
 @onready var lose = $SFX/Lose
 @onready var player_laser = $SFX/PlayerLaser
 @onready var obstacletimer: Timer = $Obstacletimer
+@onready var enemy_tank_timer: Timer = $EnemyTankTimer
+@onready var enemy_tank_container: Array[PackedScene] = []
 
 func _ready():
 	var save_file = FileAccess.open("user://save.data", FileAccess.READ)
@@ -68,7 +70,12 @@ func _on_enemy_spawn_timer_timeout():
 	if e is enemy_shooter:
 		e.laser_shot.connect(_on_enemy_laser_shot)
 	enemy_container.add_child(e)
-	
+
+func _on_enemy_tank_spawn_timer_timeout():
+	var t = enemy_scenes.pick_random().instantiate()
+	t.global_position = Vector2(randf_range(50, 500),0)
+	t.killed.connect(_on_enemy_killed)
+	enemy_container.add_child(t)
 func _on_enemy_laser_shot(enemy_laser, location):
 	var laser = enemy_laser.instantiate()
 	laser.global_position = location
@@ -80,6 +87,7 @@ func _on_enemy_killed(points):
 	if score > Highscore:
 		Highscore = score
 	enemy_down.play()
+
 func _on_player_killed():
 	lose.play()
 	gos.set_Highscore(Highscore)

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ke15xcp4jykq" path="res://assets/assets/PNG/Sprites/Ships/spaceShips_003.png" id="2_kpr8r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wovta"]
-radius = 27.0185
+radius = 21.0238
 
 [node name="Enemy" type="Area2D"]
 collision_layer = 2
@@ -14,7 +14,7 @@ speed = -200
 
 [node name="SpaceShips003" type="Sprite2D" parent="."]
 position = Vector2(2.84217e-14, -33)
-scale = Vector2(0.52, 0.446809)
+scale = Vector2(0.64, 0.531915)
 texture = ExtResource("2_kpr8r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://cjjg0eno8oa27"]
+[gd_scene load_steps=17 format=3 uid="uid://cjjg0eno8oa27"]
 
 [ext_resource type="Script" uid="uid://dnwa0nf85krwj" path="res://Scripts/game.gd" id="1_ebmjs"]
 [ext_resource type="PackedScene" uid="uid://c7i1hx7ruge8q" path="res://Scenes/player.tscn" id="2_qxrlw"]
@@ -9,8 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://do3s28kx8wcj0" path="res://Scenes/enemy_shooter.tscn" id="4_rfjv2"]
 [ext_resource type="PackedScene" uid="uid://cpcl5gmlqcc4x" path="res://Scenes/meteor.tscn" id="4_rku1e"]
 [ext_resource type="PackedScene" uid="uid://bwjb568a4dk27" path="res://Scenes/Enemy_Fast.tscn" id="4_wowpa"]
+[ext_resource type="PackedScene" uid="uid://deifd5ht754q8" path="res://Scenes/Enemy_tank.tscn" id="5_1phco"]
 [ext_resource type="PackedScene" uid="uid://c62i4rmqa2r0n" path="res://Scenes/game_over_screen.tscn" id="5_i6g32"]
 [ext_resource type="AudioStream" uid="uid://dtgj45sfsvu1t" path="res://Bonus/sfx_lose.ogg" id="5_rku1e"]
+[ext_resource type="PackedScene" uid="uid://xcwt8t335h8b" path="res://Scenes/asteroid_grey.tscn" id="6_nb51f"]
 [ext_resource type="AudioStream" uid="uid://c1sg2gr7305yd" path="res://Bonus/sfx_shieldDown.ogg" id="6_rfjv2"]
 [ext_resource type="Texture2D" uid="uid://pw5lsn025b5d" path="res://PNG/Effects/speed.png" id="8_v158k"]
 
@@ -25,8 +27,8 @@ initial_velocity_max = -1000.0
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_ebmjs")
-enemy_scenes = Array[PackedScene]([ExtResource("4_3dryh"), ExtResource("4_wowpa"), ExtResource("4_rfjv2")])
-obstacles_scenes = Array[PackedScene]([ExtResource("4_rku1e")])
+enemy_scenes = Array[PackedScene]([ExtResource("4_3dryh"), ExtResource("4_wowpa"), ExtResource("4_rfjv2"), ExtResource("5_1phco")])
+obstacles_scenes = Array[PackedScene]([ExtResource("4_rku1e"), ExtResource("6_nb51f")])
 
 [node name="SFX" type="Node" parent="."]
 
@@ -62,6 +64,10 @@ offset_bottom = 6.0
 [node name="GameOverScreen" parent="UILayer" instance=ExtResource("5_i6g32")]
 visible = false
 
+[node name="EnemyTankTimer" type="Timer" parent="."]
+wait_time = 30.0
+autostart = true
+
 [node name="Obstacletimer" type="Timer" parent="."]
 wait_time = 4.0
 autostart = true
@@ -79,6 +85,8 @@ position = Vector2(262, 875)
 [node name="LaserContainer" type="Node2D" parent="."]
 
 [node name="EnemyContainer" type="Node2D" parent="."]
+
+[node name="EnemyTankContainer" type="Node2D" parent="."]
 
 [node name="Stars" type="GPUParticles2D" parent="."]
 position = Vector2(270, -50)

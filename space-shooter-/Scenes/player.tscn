@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://2v7q5ak1wc6h" path="res://PNG/playerShip2_blue.png" id="2_cvnsp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
-size = Vector2(88, 56)
+size = Vector2(88, 58)
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 collision_mask = 2
@@ -20,4 +20,5 @@ texture = ExtResource("2_cvnsp")
 position = Vector2(0, -27)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_cvnsp")

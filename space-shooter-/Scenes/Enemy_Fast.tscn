@@ -1,17 +1,47 @@
-[gd_scene load_steps=3 format=3 uid="uid://bwjb568a4dk27"]
+[gd_scene load_steps=5 format=3 uid="uid://bwjb568a4dk27"]
 
 [ext_resource type="PackedScene" uid="uid://dl41yfp003lf7" path="res://Scenes/Enemy.tscn" id="1_r0ih5"]
 [ext_resource type="Texture2D" uid="uid://ctikfbn33memu" path="res://assets/assets/PNG/Sprites/Ships/spaceShips_002.png" id="2_yxt3j"]
+[ext_resource type="Texture2D" uid="uid://bnuvfghwy5el1" path="res://PNG/Effects/star3.png" id="3_yxt3j"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6pun1"]
+particle_flag_disable_z = true
+initial_velocity_min = -82.5
+initial_velocity_max = 12.55
+gravity = Vector3(0, -58, 0)
 
 [node name="Enemy" instance=ExtResource("1_r0ih5")]
-speed = -400
+position = Vector2(0, 5)
+speed = -500
 health = 1
-points = 200
+points = 300
 
 [node name="SpaceShips003" parent="." index="0"]
 position = Vector2(0.0617193, -35.5878)
-scale = Vector2(0.493827, 0.556426)
+scale = Vector2(0.434421, 0.502373)
 texture = ExtResource("2_yxt3j")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(0, -35)
 
 [node name="VisibleOnScreenNotifier2D" parent="." index="2"]
 position = Vector2(1, -73)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." index="3"]
+z_index = -1
+position = Vector2(-8, -52)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("3_yxt3j")
+lifetime = 1.55
+speed_scale = 15.22
+collision_base_size = 0.0
+process_material = SubResource("ParticleProcessMaterial_6pun1")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." index="4"]
+z_index = -1
+position = Vector2(10, -51)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("3_yxt3j")
+lifetime = 1.55
+speed_scale = 15.22
+process_material = SubResource("ParticleProcessMaterial_6pun1")
