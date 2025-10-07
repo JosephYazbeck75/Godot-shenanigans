@@ -11,17 +11,19 @@ var scrollspeed = 100
 @onready var laser_container: Node2D = $LaserContainer
 @onready var enemy_container: Node2D = $EnemyContainer
 @onready var timer: Timer = $EnemySpawnTimer
+@onready var enemy_tank_timer: Timer = $EnemyTankTimer
 @export var enemy_scenes: Array[PackedScene] = []
+@export var enemytank_scenes: Array[PackedScene] = []
 @export var obstacles_scenes: Array[PackedScene] = []
+@onready var obstacletimer: Timer = $Obstacletimer
 @onready var hud: Control = $UILayer/Hud
 @onready var gos = $UILayer/GameOverScreen
 @onready var pb = $ParallaxBackground
 @onready var enemy_down = $SFX/EnemyDown
 @onready var lose = $SFX/Lose
 @onready var player_laser = $SFX/PlayerLaser
-@onready var obstacletimer: Timer = $Obstacletimer
-@onready var enemy_tank_timer: Timer = $EnemyTankTimer
-@onready var enemy_tank_container: Array[PackedScene] = []
+@onready var enemy_tank_container: Node2D = $EnemyTankContainer
+
 
 func _ready():
 	var save_file = FileAccess.open("user://save.data", FileAccess.READ)
@@ -62,6 +64,11 @@ func _on_player_laser_shot(laser_scene, location):
 	laser_container.add_child(laser)
 	player_laser.play()
 
+func _on_enemy_tank_timer_timeout() -> void:
+	var t = enemytank_scenes.pick_random().instantiate()
+	t.global_position = Vector2(randf_range(50, 500),0)
+	t.killed.connect(_on_enemy_killed)
+	enemy_tank_container.add_child(t)
 
 func _on_enemy_spawn_timer_timeout():
 	var e = enemy_scenes.pick_random().instantiate()
@@ -70,12 +77,7 @@ func _on_enemy_spawn_timer_timeout():
 	if e is enemy_shooter:
 		e.laser_shot.connect(_on_enemy_laser_shot)
 	enemy_container.add_child(e)
-
-func _on_enemy_tank_spawn_timer_timeout():
-	var t = enemy_scenes.pick_random().instantiate()
-	t.global_position = Vector2(randf_range(50, 500),0)
-	t.killed.connect(_on_enemy_killed)
-	enemy_container.add_child(t)
+	
 func _on_enemy_laser_shot(enemy_laser, location):
 	var laser = enemy_laser.instantiate()
 	laser.global_position = location
@@ -87,7 +89,6 @@ func _on_enemy_killed(points):
 	if score > Highscore:
 		Highscore = score
 	enemy_down.play()
-
 func _on_player_killed():
 	lose.play()
 	gos.set_Highscore(Highscore)

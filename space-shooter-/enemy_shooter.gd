@@ -9,7 +9,7 @@ var rate_of_fire = 2
 func shoot():
 	laser_shot.emit(enemy_laser, marker_2d.global_position)
 
-func _process(delta):
+func _process(_delta):
 	if !shoot_cd:
 		shoot_cd = true
 		shoot()

@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://coc4ocjhu6c4y"]
+
+[ext_resource type="Script" uid="uid://dl3cyrwkltidi" path="res://Scripts/asteroid_brown.gd" id="1_7subv"]
+[ext_resource type="Texture2D" uid="uid://cysmhtv8xk2rj" path="res://PNG/Meteors/meteorBrown_big3.png" id="1_rpvqd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7subv"]
+radius = 39.0
+
+[node name="Area2D" type="Area2D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_7subv")
+speed = -300
+health = 999
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_rpvqd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_7subv")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(0, -54.5)
+scale = Vector2(4.5, 0.85)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="killed" from="." to="." method="_on_killed"]

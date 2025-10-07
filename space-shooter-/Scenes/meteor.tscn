@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://de4i2ivg46srx" path="res://assets/assets/PNG/Sprites X2/Station/spaceStation_018.png" id="2_wm1ig"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wm1ig"]
-size = Vector2(90, 62)
+size = Vector2(80, 55)
 
 [node name="Meteor" type="Area2D"]
 collision_layer = 2
@@ -19,7 +19,7 @@ scale = Vector2(0.267442, 0.596154)
 texture = ExtResource("2_wm1ig")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
-position = Vector2(1, -57)
+position = Vector2(5.96046e-08, -53)
 scale = Vector2(3.9, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

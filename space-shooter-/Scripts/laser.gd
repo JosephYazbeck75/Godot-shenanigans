@@ -1,6 +1,6 @@
 class_name laser extends Area2D
 
-@export var speed = 500
+@export var speed = 600
 
 func _physics_process(delta):
 	global_position.y += delta * -speed

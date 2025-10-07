@@ -2,10 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://dl41yfp003lf7" path="res://Scenes/Enemy.tscn" id="1_r0ih5"]
 [ext_resource type="Texture2D" uid="uid://ctikfbn33memu" path="res://assets/assets/PNG/Sprites/Ships/spaceShips_002.png" id="2_yxt3j"]
-[ext_resource type="Texture2D" uid="uid://bnuvfghwy5el1" path="res://PNG/Effects/star3.png" id="3_yxt3j"]
+[ext_resource type="Texture2D" uid="uid://ccv6bw0cg4hu1" path="res://PNG/Effects/fire01.png" id="3_yxt3j"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6pun1"]
+lifetime_randomness = 0.6
 particle_flag_disable_z = true
+angle_min = 180.0
+angle_max = 180.0
+spread = 0.0
 initial_velocity_min = -82.5
 initial_velocity_max = 12.55
 gravity = Vector3(0, -58, 0)
@@ -22,7 +26,7 @@ scale = Vector2(0.434421, 0.502373)
 texture = ExtResource("2_yxt3j")
 
 [node name="CollisionShape2D" parent="." index="1"]
-position = Vector2(0, -35)
+position = Vector2(0, -34)
 
 [node name="VisibleOnScreenNotifier2D" parent="." index="2"]
 position = Vector2(1, -73)

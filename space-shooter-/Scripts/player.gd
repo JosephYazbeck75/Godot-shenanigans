@@ -8,7 +8,8 @@ var laser_scene = preload("res://Scenes/laser.tscn")
 @export var rate_of_fire = 0.25
 signal killed
 
-func _process(delta):
+
+func _process(_delta):
 	if Input.is_action_pressed("shoot"):
 		if !shoot_cd:
 			shoot_cd = true
@@ -16,7 +17,7 @@ func _process(delta):
 			await get_tree().create_timer(rate_of_fire).timeout
 			shoot_cd = false
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	var direction = Vector2(Input.get_axis("move left", "move right"), Input.get_axis("move up", "move down"))
 
 	velocity = direction * speed

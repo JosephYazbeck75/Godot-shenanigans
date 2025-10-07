@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ke15xcp4jykq" path="res://assets/assets/PNG/Sprites/Ships/spaceShips_003.png" id="2_kpr8r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wovta"]
-radius = 21.0238
+radius = 26.0192
 
 [node name="Enemy" type="Area2D"]
 collision_layer = 2
