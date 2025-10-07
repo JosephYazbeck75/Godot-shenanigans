@@ -43,7 +43,7 @@ process_material = SubResource("ParticleProcessMaterial_6pun1")
 
 [node name="GPUParticles2D2" type="GPUParticles2D" parent="." index="4"]
 z_index = -1
-position = Vector2(10, -51)
+position = Vector2(10, -53)
 scale = Vector2(0.05, 0.05)
 texture = ExtResource("3_yxt3j")
 lifetime = 1.55

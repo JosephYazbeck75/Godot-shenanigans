@@ -1,11 +1,16 @@
-[gd_scene load_steps=5 format=3 uid="uid://do3s28kx8wcj0"]
+[gd_scene load_steps=7 format=3 uid="uid://do3s28kx8wcj0"]
 
 [ext_resource type="PackedScene" uid="uid://dl41yfp003lf7" path="res://Scenes/Enemy.tscn" id="1_57vpb"]
 [ext_resource type="Script" uid="uid://crwy6oi35ky6p" path="res://enemy_shooter.gd" id="2_rx2tq"]
 [ext_resource type="Texture2D" uid="uid://fxm2rgb8wcm3" path="res://assets/assets/PNG/Sprites/Ships/spaceShips_009.png" id="3_xh0pi"]
+[ext_resource type="Texture2D" uid="uid://chiry7xfmomgx" path="res://PNG/Effects/fire07.png" id="4_rx2tq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o3wd0"]
 size = Vector2(62, 39)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xh0pi"]
+particle_flag_disable_z = true
+gravity = Vector3(0, -58, 0)
 
 [node name="Enemy_Shooter" instance=ExtResource("1_57vpb")]
 script = ExtResource("2_rx2tq")
@@ -24,3 +29,9 @@ position = Vector2(0, -70)
 
 [node name="Marker2D" type="Marker2D" parent="." index="3"]
 position = Vector2(0, -15)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." index="4"]
+position = Vector2(0, -59)
+texture = ExtResource("4_rx2tq")
+lifetime = 0.02
+process_material = SubResource("ParticleProcessMaterial_xh0pi")
