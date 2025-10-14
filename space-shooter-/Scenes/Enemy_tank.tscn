@@ -1,11 +1,16 @@
-[gd_scene load_steps=5 format=3 uid="uid://deifd5ht754q8"]
+[gd_scene load_steps=7 format=3 uid="uid://deifd5ht754q8"]
 
 [ext_resource type="Script" uid="uid://dcc280wdo7dvs" path="res://Scenes/enemy_tank.gd" id="1_8hp6g"]
 [ext_resource type="Texture2D" uid="uid://boinyyjv6etwx" path="res://PNG/Enemies/enemyBlack2.png" id="2_8hp6g"]
 [ext_resource type="Texture2D" uid="uid://ru7mryr6xubi" path="res://PNG/Effects/shield2.png" id="3_ok8ny"]
+[ext_resource type="Texture2D" uid="uid://chiry7xfmomgx" path="res://PNG/Effects/fire07.png" id="4_iiofb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ok8ny"]
 radius = 67.0075
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ncufg"]
+particle_flag_disable_z = true
+gravity = Vector3(0, -58, 0)
 
 [node name="Enemy" type="Area2D"]
 collision_layer = 2
@@ -33,6 +38,12 @@ scale = Vector2(4.7, 1)
 position = Vector2(0, 11)
 rotation = 3.14159
 texture = ExtResource("3_ok8ny")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+position = Vector2(0, -62)
+texture = ExtResource("4_iiofb")
+lifetime = 0.02
+process_material = SubResource("ParticleProcessMaterial_ncufg")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="killed" from="." to="." method="_on_killed"]

@@ -30,7 +30,7 @@ position = Vector2(0, -70)
 [node name="Marker2D" type="Marker2D" parent="." index="3"]
 position = Vector2(0, -15)
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." index="4"]
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." index="4"]
 position = Vector2(0, -59)
 texture = ExtResource("4_rx2tq")
 lifetime = 0.02
