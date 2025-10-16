@@ -4,7 +4,7 @@ var enemy_laser = preload("res://Scenes/enemy_laser.tscn")
 var shoot_cd: bool = false
 signal laser_shot(enemy_laser, location)
 @onready var marker_2d: Marker2D = $Marker2D
-var rate_of_fire = 2
+var rate_of_fire = 2.5
 
 func shoot():
 	laser_shot.emit(enemy_laser, marker_2d.global_position)

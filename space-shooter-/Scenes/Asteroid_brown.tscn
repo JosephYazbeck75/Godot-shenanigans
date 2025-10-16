@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cysmhtv8xk2rj" path="res://PNG/Meteors/meteorBrown_big3.png" id="1_rpvqd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7subv"]
-radius = 39.0
+radius = 37.0135
 
 [node name="Area2D" type="Area2D"]
 collision_layer = 2

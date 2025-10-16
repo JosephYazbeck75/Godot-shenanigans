@@ -30,6 +30,13 @@ texture = ExtResource("2_8hp6g")
 position = Vector2(0, 7)
 shape = SubResource("CircleShape2D_ok8ny")
 
+[node name="GPUParticles2D" type="GPUParticles2D" parent="CollisionShape2D"]
+position = Vector2(0, -55)
+texture = ExtResource("4_iiofb")
+lifetime = 0.01
+speed_scale = 0.0
+process_material = SubResource("ParticleProcessMaterial_ncufg")
+
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 position = Vector2(0, -82)
 scale = Vector2(4.7, 1)
@@ -38,12 +45,6 @@ scale = Vector2(4.7, 1)
 position = Vector2(0, 11)
 rotation = 3.14159
 texture = ExtResource("3_ok8ny")
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
-position = Vector2(0, -62)
-texture = ExtResource("4_iiofb")
-lifetime = 0.02
-process_material = SubResource("ParticleProcessMaterial_ncufg")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="killed" from="." to="." method="_on_killed"]
