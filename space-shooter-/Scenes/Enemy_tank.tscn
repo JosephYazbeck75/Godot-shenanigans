@@ -1,16 +1,25 @@
-[gd_scene load_steps=7 format=3 uid="uid://deifd5ht754q8"]
+[gd_scene load_steps=9 format=3 uid="uid://deifd5ht754q8"]
 
 [ext_resource type="Script" uid="uid://dcc280wdo7dvs" path="res://Scenes/enemy_tank.gd" id="1_8hp6g"]
 [ext_resource type="Texture2D" uid="uid://boinyyjv6etwx" path="res://PNG/Enemies/enemyBlack2.png" id="2_8hp6g"]
 [ext_resource type="Texture2D" uid="uid://ru7mryr6xubi" path="res://PNG/Effects/shield2.png" id="3_ok8ny"]
 [ext_resource type="Texture2D" uid="uid://chiry7xfmomgx" path="res://PNG/Effects/fire07.png" id="4_iiofb"]
+[ext_resource type="Texture2D" uid="uid://ch14c5m7u7816" path="res://PNG/Effects/fire14.png" id="5_ncufg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ok8ny"]
-radius = 67.0075
+radius = 63.0079
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ncufg"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7nll7"]
 particle_flag_disable_z = true
 gravity = Vector3(0, -58, 0)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_63gs4"]
+particle_flag_disable_z = true
+angle_min = -180.0
+angle_max = -180.0
+gravity = Vector3(0, -58, 0)
+scale_min = 1.5
+scale_max = 1.75
 
 [node name="Enemy" type="Area2D"]
 collision_layer = 2
@@ -22,29 +31,53 @@ points = 1000
 metadata/_custom_type_script = "uid://cxx8qgg2h8u3s"
 
 [node name="EnemyBlack5" type="Sprite2D" parent="."]
+z_index = 1
 position = Vector2(2.98023e-08, 0)
 scale = Vector2(1.21154, 1.21429)
 texture = ExtResource("2_8hp6g")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 7)
+z_index = 1
+position = Vector2(1, 0)
 shape = SubResource("CircleShape2D_ok8ny")
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="CollisionShape2D"]
-position = Vector2(0, -55)
-texture = ExtResource("4_iiofb")
-lifetime = 0.01
-speed_scale = 0.0
-process_material = SubResource("ParticleProcessMaterial_ncufg")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 position = Vector2(0, -82)
 scale = Vector2(4.7, 1)
 
 [node name="Shield2" type="Sprite2D" parent="."]
+z_index = 1
 position = Vector2(0, 11)
 rotation = 3.14159
 texture = ExtResource("3_ok8ny")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="."]
+z_index = 1
+position = Vector2(-12, -51)
+texture = ExtResource("4_iiofb")
+lifetime = 0.02
+process_material = SubResource("ParticleProcessMaterial_7nll7")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+z_index = 1
+position = Vector2(-12, -63)
+texture = ExtResource("5_ncufg")
+lifetime = 0.02
+process_material = SubResource("ParticleProcessMaterial_63gs4")
+
+[node name="GPUParticles2D3" type="GPUParticles2D" parent="."]
+z_index = 1
+position = Vector2(12, -51)
+texture = ExtResource("4_iiofb")
+lifetime = 0.02
+process_material = SubResource("ParticleProcessMaterial_7nll7")
+
+[node name="GPUParticles2D4" type="GPUParticles2D" parent="."]
+z_index = 1
+position = Vector2(12, -63)
+texture = ExtResource("5_ncufg")
+lifetime = 0.02
+process_material = SubResource("ParticleProcessMaterial_63gs4")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="killed" from="." to="." method="_on_killed"]
