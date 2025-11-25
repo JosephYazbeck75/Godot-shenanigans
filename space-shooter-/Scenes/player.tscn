@@ -11,7 +11,7 @@ angle_max = 180.0
 gravity = Vector3(0, 98, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
-size = Vector2(75, 49)
+size = Vector2(60, 40)
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 position = Vector2(0, -9)

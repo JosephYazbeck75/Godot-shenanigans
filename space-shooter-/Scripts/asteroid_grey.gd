@@ -7,16 +7,18 @@ signal killed(points)
 @export var health = 2
 @export var points  = 100
 
+# Asteroid descneding and rotating 
 func _physics_process(delta):
 	global_position.y += delta * -speed
 	rotation_degrees += rotation_speed * delta
 func _on_visible_on_screen_on_notifier_2d_screen_exited():
 	queue_free()
 
+# Asteroid damage taken (doesn't matter anyway since it shouldn't be able to die)
 func die():
 	queue_free()
 	killed.emit(points)
-
+	
 func take_damage(amount):
 	health -= amount
 	if health <= 0:

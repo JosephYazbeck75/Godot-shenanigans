@@ -10,12 +10,15 @@ var scrollspeed = 100
 @onready var player_spawn_pos: Marker2D = $PlayerSpawnPos
 @onready var laser_container: Node2D = $LaserContainer
 @onready var enemy_container: Node2D = $EnemyContainer
-@onready var timer: Timer = $EnemySpawnTimer
-@onready var enemy_tank_timer: Timer = $EnemyTankTimer
+@onready var powerup_container: Node2D = $PowerupContainer
+@onready var timer: Timer = $TimerContainer/EnemySpawnTimer
+@onready var enemy_tank_timer: Timer = $TimerContainer/EnemyTankTimer
+@onready var obstacletimer: Timer = $TimerContainer/Obstacletimer
+@onready var PowerupTimer: Timer = $TimerContainer/PowerupTimer
 @export var enemy_scenes: Array[PackedScene] = []
 @export var enemytank_scenes: Array[PackedScene] = []
 @export var obstacles_scenes: Array[PackedScene] = []
-@onready var obstacletimer: Timer = $Obstacletimer
+@export var powerup_scenes: Array[PackedScene] = []
 @onready var hud: Control = $UILayer/Hud
 @onready var gos = $UILayer/GameOverScreen
 @onready var pb = $ParallaxBackground
@@ -77,18 +80,30 @@ func _on_enemy_spawn_timer_timeout():
 	if e is enemy_shooter:
 		e.laser_shot.connect(_on_enemy_laser_shot)
 	enemy_container.add_child(e)
-	
+
+func _on_obstacletimer_timeout() -> void:
+	var o = obstacles_scenes.pick_random().instantiate()
+	o.global_position = Vector2(randf_range(50, 500),0)
+	enemy_container.add_child(o)
+
+func _on_powerup_container_timeout() -> void:
+	var p = powerup_container.pick_random().instantiate()
+	p.global_position = Vector2(randf_range(50, 500),0)
+	powerup_container.add_child(p)
+
 func _on_enemy_laser_shot(enemy_laser, location):
 	var laser = enemy_laser.instantiate()
 	laser.global_position = location
 	laser_container.add_child(laser)
 	player_laser.play()
 
+
 func _on_enemy_killed(points):
 	score += points
 	if score > Highscore:
 		Highscore = score
 	enemy_down.play()
+
 func _on_player_killed():
 	lose.play()
 	gos.set_Highscore(Highscore)
@@ -96,9 +111,3 @@ func _on_player_killed():
 	save_game()
 	await get_tree().create_timer(1.5).timeout
 	gos.visible = true
-
-
-func _on_obstacletimer_timeout() -> void:
-	var o = obstacles_scenes.pick_random().instantiate()
-	o.global_position = Vector2(randf_range(50, 500),0)
-	enemy_container.add_child(o)
