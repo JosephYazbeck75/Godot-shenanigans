@@ -6,9 +6,9 @@ signal laser_shot(enemy_laser, location)
 @onready var marker_2d: Marker2D = $Marker2D
 var rate_of_fire = 2.5
 
+# enemy laser shooting
 func shoot():
 	laser_shot.emit(enemy_laser, marker_2d.global_position)
-
 func _process(_delta):
 	if !shoot_cd:
 		shoot_cd = true

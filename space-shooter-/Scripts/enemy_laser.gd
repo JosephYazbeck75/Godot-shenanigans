@@ -7,6 +7,7 @@ func _physics_process(delta):
 func _on_visible_on_screen_on_notifier_2d_screen_exited():
 	queue_free()
 
+# Enemy laser collision with player
 func _on_body_entered(body):
 	if body is Player:
 		body.die()

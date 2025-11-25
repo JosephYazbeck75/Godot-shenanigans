@@ -69,11 +69,11 @@ offset_bottom = 6.0
 visible = false
 
 [node name="EnemyTankTimer" type="Timer" parent="."]
-wait_time = 25.0
+wait_time = 30.0
 autostart = true
 
 [node name="Obstacletimer" type="Timer" parent="."]
-wait_time = 3.0
+wait_time = 5.0
 autostart = true
 
 [node name="EnemySpawnTimer" type="Timer" parent="."]
