@@ -7,6 +7,7 @@ signal killed(points)
 @export var health = 2
 @export var points  = 100
 
+# makes the meteor spin and descend
 func _physics_process(delta):
 	global_position.y += delta * -speed
 	rotation_degrees += rotation_speed * delta
