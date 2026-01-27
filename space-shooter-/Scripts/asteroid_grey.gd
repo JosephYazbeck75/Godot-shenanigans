@@ -24,6 +24,7 @@ func take_damage(amount):
 	if health <= 0:
 		die()
 
+# Registration for when the asteroid hits the player ship
 func _on_body_entered(body):
 	if body is Player:
 		body.die()

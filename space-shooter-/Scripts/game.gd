@@ -27,7 +27,7 @@ var scrollspeed = 100
 @onready var player_laser = $SFX/PlayerLaser
 @onready var enemy_tank_container: Node2D = $EnemyTankContainer
 
-
+# Saved highscore between sessions (saves through ending the program and restarting it)
 func _ready():
 	var save_file = FileAccess.open("user://save.data", FileAccess.READ)
 	if save_file != null:
@@ -97,13 +97,14 @@ func _on_enemy_laser_shot(enemy_laser, location):
 	laser_container.add_child(laser)
 	player_laser.play()
 
-
+# Score added to the overrall score when the enemy is killed
 func _on_enemy_killed(points):
 	score += points
 	if score > Highscore:
 		Highscore = score
 	enemy_down.play()
 
+# Game sets the score of the current plaer and the highscore as soon as the player dies. ALso makes the playermodel disappear
 func _on_player_killed():
 	lose.play()
 	gos.set_Highscore(Highscore)
