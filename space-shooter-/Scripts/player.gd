@@ -1,15 +1,24 @@
 class_name Player extends CharacterBody2D
 
 @export var speed = 300
+var vel := Vector2(0,0)
 var shoot_cd: bool = false
 signal laser_shot(laser_scene, location)
 var laser_scene = preload("res://Scenes/laser.tscn")
 @onready var muzzle: Marker2D = $muzzle
+@onready var AnimatedSprite := $AnimatedSprite2D
 @export var rate_of_fire = 0.25
 signal killed
 
 # Player shooting
 func _process(_delta):
+	if vel.x <0:
+		AnimatedSprite.play("Left")
+	elif vel.x > 0:
+		AnimatedSprite.play("Right")
+	else:
+		AnimatedSprite.play("Straight")
+
 	if Input.is_action_pressed("shoot"):
 		if !shoot_cd:
 			shoot_cd = true
