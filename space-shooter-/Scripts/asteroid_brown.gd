@@ -1,5 +1,6 @@
 class_name asteroid_brown extends Area2D
 
+var pMeteorEffect :=preload("res://Scenes/meteor_effect.tscn")
 signal killed(points)
 
 @export var rotation_speed: float = 10.0
@@ -20,6 +21,10 @@ func die():
 func take_damage(amount):
 	health -= amount
 	if health <= 0:
+		var effect = pMeteorEffect.instance()
+		effect.position = position
+		get_parent().add_child(effect)
+		
 		die()
 
 func _on_body_entered(body):

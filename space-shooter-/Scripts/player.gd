@@ -8,6 +8,7 @@ var laser_scene = preload("res://Scenes/laser.tscn")
 @onready var muzzle: Marker2D = $muzzle
 @onready var AnimatedSprite := $AnimatedSprite2D
 @export var rate_of_fire = 0.25
+@export var life: int = 3
 signal killed
 
 # Player shooting
