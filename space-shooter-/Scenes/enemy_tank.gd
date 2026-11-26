@@ -20,5 +20,5 @@ func take_damage(amount):
 # Enemy death registration on Player collision
 func _on_body_entered(body):
 	if body is Player:
-		body.die()
+		body.take_hit()
 		die()

@@ -22,6 +22,6 @@ func take_damage(amount):
 		die()
 
 func _on_body_entered(body):
-	if body is Player:
-		body.die()
+	if body is Player and not body.invincible:
+		body.take_hit()
 		die()

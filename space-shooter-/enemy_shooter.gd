@@ -15,3 +15,7 @@ func _process(_delta):
 		shoot()
 		await get_tree().create_timer(rate_of_fire).timeout
 		shoot_cd = false
+func _on_body_entered(body):
+	if body is Player:
+		body.take_hit()
+		die()

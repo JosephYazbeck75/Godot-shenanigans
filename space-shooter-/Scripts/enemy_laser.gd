@@ -10,7 +10,7 @@ func _on_visible_on_screen_on_notifier_2d_screen_exited():
 # Enemy laser collision with player
 func _on_body_entered(body):
 	if body is Player:
-		body.die()
+		body.take_hit()
 		queue_free()
 
 func _on_area_entered(_area):

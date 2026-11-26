@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://doak0ec7ykuip" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://b7iy8242l18nt" path="res://SpaceShooter_Assets/SpaceShooter_Assets/player_sheet.png" id="2_cvnsp"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
+size = Vector2(64, 50)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_6t5aa"]
 atlas = ExtResource("2_cvnsp")
 region = Rect2(0, 0, 96, 77)
@@ -42,20 +45,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
-size = Vector2(64, 50)
-
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 position = Vector2(0, -9)
 collision_mask = 2
 motion_mode = 1
 script = ExtResource("1_cvnsp")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(1.13687e-13, 9)
-scale = Vector2(0.708838, 0.650974)
-sprite_frames = SubResource("SpriteFrames_x3wgy")
-animation = &"Straight"
 
 [node name="muzzle" type="Marker2D" parent="."]
 position = Vector2(0, -16)
@@ -65,3 +59,10 @@ position = Vector2(0, 9)
 shape = SubResource("RectangleShape2D_cvnsp")
 
 [node name="InvincibilityTimer" type="Timer" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1.13687e-13, 9)
+scale = Vector2(0.708838, 0.650974)
+sprite_frames = SubResource("SpriteFrames_x3wgy")
+animation = &"Right"
+autoplay = "Straight"

@@ -25,5 +25,5 @@ func take_damage(amount):
 
 func _on_body_entered(body):
 	if body is Player:
-		body.die()
+		body.take_hit()
 		die()
