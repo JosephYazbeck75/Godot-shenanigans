@@ -1,8 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://sjd0ptccoy1c"]
-
-[ext_resource type="Texture2D" uid="uid://dacryyf3jii7y" path="res://SpaceShooter_Assets/SpaceShooter_Assets/life.png" id="1_x8vni"]
-
-[node name="Node2D" type="Node2D"]
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("1_x8vni")

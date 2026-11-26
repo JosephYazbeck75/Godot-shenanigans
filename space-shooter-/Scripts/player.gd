@@ -54,8 +54,7 @@ func take_hit() -> void:
 	lives -= 1
 	lives_changed.emit(lives)
 	if lives <= 0:
-		game_over.emit()
-		queue_free()
+		die()
 		return
 	_respawn()
 
@@ -72,5 +71,6 @@ func _respawn() -> void:
 	invincible = false
 
 func die():
+	game_over.emit()
 	killed.emit()
 	queue_free()

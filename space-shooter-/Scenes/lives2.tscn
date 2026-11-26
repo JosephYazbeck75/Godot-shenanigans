@@ -1,0 +1,36 @@
+[gd_scene load_steps=3 format=3 uid="uid://dhmq12a7ffwmh"]
+
+[ext_resource type="Texture2D" uid="uid://65wgdlmdb7vm" path="res://PNG/playerShip1_red.png" id="2_kwa17"]
+
+[sub_resource type="GDScript" id="GDScript_8dxds"]
+script/source = "extends Node2D
+
+@onready var icons := [$\"Life 1\", $\"Life 2\", $\"Life 3\"]
+
+func _ready() -> void:
+	var player := get_tree().get_first_node_in_group(\"player\")
+	player.lives_changed.connect(_on_lives_changed)
+	_on_lives_changed(player.lives)
+
+func _on_lives_changed(new_lives: int) -> void:
+	for i in icons.size():
+		icons[i].visible = i < new_lives
+"
+
+[node name="Lives" type="Node2D"]
+script = SubResource("GDScript_8dxds")
+
+[node name="Life 1" type="Sprite2D" parent="."]
+position = Vector2(176, 16)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_kwa17")
+
+[node name="Life 2" type="Sprite2D" parent="."]
+position = Vector2(144, 16)
+scale = Vector2(0.246097, 0.245991)
+texture = ExtResource("2_kwa17")
+
+[node name="Life 3" type="Sprite2D" parent="."]
+position = Vector2(112, 16)
+scale = Vector2(0.246097, 0.245991)
+texture = ExtResource("2_kwa17")
